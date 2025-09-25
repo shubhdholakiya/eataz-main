@@ -1,0 +1,56 @@
+project_id = "vkigavtsfdoehlwbovzi"
+
+[functions.bootstrap-restaurant]
+verify_jwt = false
+
+[functions.create-order]
+verify_jwt = false
+
+[functions.transition-order]
+verify_jwt = false
+
+[functions.get-order-public]
+verify_jwt = false
+
+[functions.resolve-table-public]
+verify_jwt = false
+
+[functions.create-demo-restaurant]
+verify_jwt = false
+
+[functions.create-payment]
+verify_jwt = false
+
+[functions.provider-webhook]
+verify_jwt = false
+
+[functions.generate-table-qr]
+verify_jwt = false
+
+[functions.manage-billing]
+verify_jwt = false
+
+[functions.invite-staff]
+verify_jwt = false
+
+[functions.impersonate-owner]
+verify_jwt = false
+
+[functions.toggle-restaurant-status]
+verify_jwt = false
+
+[functions.demo-cleanup-cron]
+verify_jwt = false
+
+[functions.demo-create]
+verify_jwt = false
+
+[functions.demo-get-context]
+verify_jwt = false
+
+[functions.demo-convert-to-real]
+verify_jwt = true
+
+
+[functions.demo-end]
+verify_jwt = false

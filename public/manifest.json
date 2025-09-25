@@ -1,0 +1,16 @@
+{
+  "name": "Eataz - QR-First POS",
+  "short_name": "Eataz",
+  "description": "Transform your restaurant with contactless QR ordering, instant payments, and complete kitchen management.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#f97316",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "16x16 32x32 48x48",
+      "type": "image/x-icon"
+    }
+  ]
+}

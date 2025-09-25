@@ -1,0 +1,312 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Eataz Design System - Food-focused POS interface
+All colors MUST be HSL for consistency
+*/
+
+@layer base {
+  :root {
+    /* Base colors - Clean whites and warm grays */
+    --background: 0 0% 100%;
+    --foreground: 20 14.3% 4.1%;
+
+    /* Card system - Elevated surfaces */
+    --card: 0 0% 100%;
+    --card-foreground: 20 14.3% 4.1%;
+
+    /* Popover system */
+    --popover: 0 0% 100%;
+    --popover-foreground: 20 14.3% 4.1%;
+
+    /* Primary - Appetizing orange/amber (food-focused) */
+    --primary: 25 95% 53%;
+    --primary-foreground: 0 0% 98%;
+    --primary-glow: 25 100% 67%;
+
+    /* Secondary - Fresh green tones */
+    --secondary: 142 76% 36%;
+    --secondary-foreground: 0 0% 98%;
+    --secondary-glow: 142 69% 58%;
+
+    /* Muted - Warm neutrals */
+    --muted: 20 14.3% 95.1%;
+    --muted-foreground: 25 5.3% 44.7%;
+
+    /* Accent - Warm amber highlights */
+    --accent: 43 96% 56%;
+    --accent-foreground: 20 14.3% 4.1%;
+
+    /* Status colors */
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 98%;
+    --warning: 43 96% 56%;
+    --warning-foreground: 20 14.3% 4.1%;
+
+    /* Form elements */
+    --border: 20 13% 91%;
+    --input: 20 13% 91%;
+    --ring: 25 95% 53%;
+
+    /* Gradients - Food-focused backgrounds */
+    --gradient-primary: linear-gradient(135deg, hsl(25 95% 53%), hsl(25 100% 67%));
+    --gradient-secondary: linear-gradient(135deg, hsl(142 76% 36%), hsl(142 69% 58%));
+    --gradient-hero: linear-gradient(135deg, hsl(25 95% 53%) 0%, hsl(43 96% 56%) 50%, hsl(142 76% 36%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%) 0%, hsl(20 14.3% 98%) 100%);
+
+    /* Shadows - Soft, elevated feel */
+    --shadow-sm: 0 1px 2px 0 hsl(25 95% 53% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(25 95% 53% / 0.1), 0 2px 4px -1px hsl(25 95% 53% / 0.06);
+    --shadow-lg: 0 10px 15px -3px hsl(25 95% 53% / 0.1), 0 4px 6px -2px hsl(25 95% 53% / 0.05);
+    --shadow-glow: 0 0 20px hsl(25 100% 67% / 0.3);
+
+    /* Animation speeds */
+    --transition-fast: 150ms ease-out;
+    --transition-normal: 200ms ease-out;
+    --transition-slow: 300ms ease-out;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  @keyframes bounce-in {
+    0% {
+      transform: scale(0.3);
+      opacity: 0;
+    }
+    50% {
+      transform: scale(1.05);
+    }
+    70% {
+      transform: scale(0.9);
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% {
+      opacity: 1;
+      box-shadow: 0 0 0 0 rgba(var(--success), 0.4);
+    }
+    50% {
+      opacity: 0.8;
+      box-shadow: 0 0 20px 10px rgba(var(--success), 0.1);
+    }
+  }
+
+  @keyframes fade-in-up {
+    0% {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-bounce-in {
+    animation: bounce-in 0.6s ease-out forwards;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 0.8s ease-out forwards;
+  }
+
+  .dark {
+    /* Dark mode - Rich, professional restaurant interface */
+    --background: 20 14.3% 4.1%;
+    --foreground: 0 0% 95%;
+
+    /* Dark cards with subtle elevation */
+    --card: 20 14.3% 7%;
+    --card-foreground: 0 0% 95%;
+
+    /* Dark popovers */
+    --popover: 20 14.3% 7%;
+    --popover-foreground: 0 0% 95%;
+
+    /* Primary - Bright orange for dark mode */
+    --primary: 25 95% 53%;
+    --primary-foreground: 20 14.3% 4.1%;
+    --primary-glow: 25 100% 67%;
+
+    /* Secondary - Vibrant green for dark mode */
+    --secondary: 142 69% 58%;
+    --secondary-foreground: 20 14.3% 4.1%;
+    --secondary-glow: 142 76% 36%;
+
+    /* Dark muted */
+    --muted: 20 14.3% 10%;
+    --muted-foreground: 25 5.3% 65%;
+
+    /* Bright accent for dark mode */
+    --accent: 43 96% 56%;
+    --accent-foreground: 20 14.3% 4.1%;
+
+    /* Status colors for dark mode */
+    --success: 142 69% 58%;
+    --success-foreground: 20 14.3% 4.1%;
+    --warning: 43 96% 56%;
+    --warning-foreground: 20 14.3% 4.1%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    /* Dark form elements */
+    --border: 20 13% 15%;
+    --input: 20 13% 15%;
+    --ring: 25 95% 53%;
+
+    /* Dark gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(25 95% 53%), hsl(25 100% 67%));
+    --gradient-secondary: linear-gradient(135deg, hsl(142 69% 58%), hsl(142 76% 36%));
+    --gradient-hero: linear-gradient(135deg, hsl(25 95% 53%) 0%, hsl(43 96% 56%) 50%, hsl(142 69% 58%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(20 14.3% 7%) 0%, hsl(20 14.3% 10%) 100%);
+
+    /* Dark shadows with orange glow */
+    --shadow-sm: 0 1px 2px 0 hsl(0 0% 0% / 0.2);
+    --shadow-md: 0 4px 6px -1px hsl(0 0% 0% / 0.3), 0 2px 4px -1px hsl(0 0% 0% / 0.2);
+    --shadow-lg: 0 10px 15px -3px hsl(0 0% 0% / 0.3), 0 4px 6px -2px hsl(0 0% 0% / 0.2);
+    --shadow-glow: 0 0 20px hsl(25 100% 67% / 0.4);
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+/* Custom component utilities for Eataz POS */
+@layer components {
+  /* Hero section styling */
+  .hero-section {
+    @apply bg-gradient-to-br from-primary via-accent to-secondary;
+  }
+
+  /* Card variants */
+  .card-elevated {
+    @apply bg-card border border-border rounded-xl shadow-md hover:shadow-lg transition-shadow duration-200;
+  }
+
+  .card-glow {
+    @apply bg-card border border-border rounded-xl shadow-glow transition-all duration-300;
+  }
+
+  /* Interactive elements */
+  .interactive-scale {
+    @apply transition-transform duration-200 hover:scale-105 active:scale-95;
+  }
+
+  .interactive-glow {
+    @apply transition-all duration-300 hover:shadow-glow;
+  }
+
+  /* Text utilities */
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent;
+  }
+
+  /* Button glow effect */
+  .btn-glow {
+    @apply relative overflow-hidden transition-all duration-300;
+  }
+
+  .btn-glow::before {
+    @apply absolute inset-0 bg-gradient-to-r from-primary-glow to-accent opacity-0 transition-opacity duration-300;
+    content: '';
+  }
+
+  .btn-glow:hover::before {
+    @apply opacity-20;
+  }
+}
+
+/* Animation keyframes */
+@layer utilities {
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes bounce-in {
+    0% {
+      transform: scale(0.3);
+      opacity: 0;
+    }
+    50% {
+      transform: scale(1.05);
+    }
+    70% {
+      transform: scale(0.9);
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 20px hsl(var(--primary-glow) / 0.3);
+    }
+    50% {
+      box-shadow: 0 0 30px hsl(var(--primary-glow) / 0.6);
+    }
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 0.6s ease-out;
+  }
+
+  .animate-bounce-in {
+    animation: bounce-in 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+}

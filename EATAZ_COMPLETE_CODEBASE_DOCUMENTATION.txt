@@ -1,0 +1,999 @@
+================================================================================
+                    EATAZ - COMPLETE CODEBASE DOCUMENTATION
+================================================================================
+
+This document provides a comprehensive overview of the entire Eataz codebase,
+including architecture, file structure, features, and implementation details.
+
+Last Updated: January 2025
+Version: 2.0 (Post-Optimistic Updates Implementation)
+
+================================================================================
+                                TABLE OF CONTENTS
+================================================================================
+
+1. PROJECT OVERVIEW
+2. TECHNOLOGY STACK
+3. PROJECT STRUCTURE
+4. APPLICATION ARCHITECTURE
+5. FEATURE BREAKDOWN
+6. DATABASE SCHEMA
+7. AUTHENTICATION & AUTHORIZATION
+8. DEMO SYSTEM (ENHANCED)
+9. REAL RESTAURANT SYSTEM
+10. UI COMPONENTS & DESIGN SYSTEM
+11. ROUTING & NAVIGATION
+12. SUPABASE EDGE FUNCTIONS
+13. API INTEGRATIONS
+14. DEVELOPMENT WORKFLOW
+15. DEPLOYMENT & CONFIGURATION
+16. TESTING & DEBUGGING
+17. TROUBLESHOOTING GUIDE
+18. RECENT UPDATES & OPTIMIZATIONS
+
+================================================================================
+                                1. PROJECT OVERVIEW
+================================================================================
+
+Eataz is a comprehensive Point of Sale (POS) system designed specifically for
+restaurants. It provides both demo and real restaurant management capabilities
+with features including:
+
+- QR Code-based ordering system
+- Real-time kitchen management with optimistic updates
+- Order tracking and status updates
+- Payment processing (Stripe integration)
+- Staff management
+- Menu management
+- Multi-location support
+- Demo-to-real conversion system
+- Optimistic UI updates for instant responsiveness
+- DB-first data loading with graceful fallback
+
+The application is built with a modern tech stack and follows a feature-based
+architecture with clear separation between demo and real restaurant functionality.
+
+================================================================================
+                                2. TECHNOLOGY STACK
+================================================================================
+
+FRONTEND:
+- React 18.3.1 with TypeScript
+- Vite (build tool and dev server)
+- React Router DOM 6.30.1 (routing)
+- Tailwind CSS 3.4.17 (styling)
+- Radix UI components (UI primitives)
+- Lucide React (icons)
+- React Hook Form (form management)
+- Zod (validation)
+- Zustand (state management)
+- React Query (data fetching)
+- Sonner (toast notifications)
+
+BACKEND:
+- Supabase (Backend-as-a-Service)
+- PostgreSQL (database)
+- Supabase Edge Functions (serverless functions)
+- Row Level Security (RLS) for data protection
+- Real-time subscriptions
+
+AUTHENTICATION:
+- Supabase Auth (primary)
+- Auth0 integration (for real restaurants)
+- OAuth providers (Google, Azure)
+- JWT token validation
+
+PAYMENT PROCESSING:
+- Stripe integration
+- Webhook handling
+- Subscription management
+
+DEVELOPMENT TOOLS:
+- ESLint (linting)
+- TypeScript (type checking)
+- PostCSS (CSS processing)
+- Lovable Tagger (component tagging)
+- Jest (testing)
+
+================================================================================
+                                3. PROJECT STRUCTURE
+================================================================================
+
+eataz/
+├── src/                          # Main source code
+│   ├── components/               # Shared UI components
+│   │   ├── ui/                  # Base UI components (Radix-based)
+│   │   │   ├── accordion.tsx
+│   │   │   ├── alert-dialog.tsx
+│   │   │   ├── alert.tsx
+│   │   │   ├── aspect-ratio.tsx
+│   │   │   ├── avatar.tsx
+│   │   │   ├── badge.tsx
+│   │   │   ├── breadcrumb.tsx
+│   │   │   ├── button.tsx
+│   │   │   ├── calendar.tsx
+│   │   │   ├── card.tsx
+│   │   │   ├── carousel.tsx
+│   │   │   ├── chart.tsx
+│   │   │   ├── checkbox.tsx
+│   │   │   ├── collapsible.tsx
+│   │   │   ├── command.tsx
+│   │   │   ├── context-menu.tsx
+│   │   │   ├── dialog.tsx
+│   │   │   ├── drawer.tsx
+│   │   │   ├── dropdown-menu.tsx
+│   │   │   ├── form.tsx
+│   │   │   ├── hover-card.tsx
+│   │   │   ├── input-otp.tsx
+│   │   │   ├── input.tsx
+│   │   │   ├── label.tsx
+│   │   │   ├── menubar.tsx
+│   │   │   ├── navigation-menu.tsx
+│   │   │   ├── pagination.tsx
+│   │   │   ├── popover.tsx
+│   │   │   ├── progress.tsx
+│   │   │   ├── radio-group.tsx
+│   │   │   ├── resizable.tsx
+│   │   │   ├── scroll-area.tsx
+│   │   │   ├── select.tsx
+│   │   │   ├── separator.tsx
+│   │   │   ├── sheet.tsx
+│   │   │   ├── sidebar.tsx
+│   │   │   ├── skeleton.tsx
+│   │   │   ├── slider.tsx
+│   │   │   ├── sonner.tsx
+│   │   │   ├── switch.tsx
+│   │   │   ├── table.tsx
+│   │   │   ├── tabs.tsx
+│   │   │   ├── textarea.tsx
+│   │   │   ├── toast.tsx
+│   │   │   ├── toaster.tsx
+│   │   │   ├── toggle-group.tsx
+│   │   │   ├── toggle.tsx
+│   │   │   ├── tooltip.tsx
+│   │   │   └── use-toast.ts
+│   │   ├── BackButton.tsx
+│   │   ├── BackgroundSyncProvider.tsx
+│   │   ├── BillingStatus.tsx
+│   │   ├── ErrorBoundary.tsx
+│   │   ├── ErrorToast.tsx
+│   │   ├── LoadingSkeleton.tsx
+│   │   ├── OrderDetailsDrawer.tsx
+│   │   ├── ProtectedRoute.tsx
+│   │   ├── ProtectedRouteV2.tsx
+│   │   ├── RestaurantPreview.tsx
+│   │   ├── RestaurantSwitcher.tsx
+│   │   ├── RouteGuard.tsx
+│   │   ├── SmartDashboardRoute.tsx    # Smart routing for demo/real
+│   │   ├── SmartKitchenRoute.tsx      # Smart routing for demo/real
+│   │   ├── SmartMenuRoute.tsx         # Smart routing for demo/real
+│   │   ├── SmartOrdersRoute.tsx       # Smart routing for demo/real
+│   │   └── TenantProvider.tsx
+│   ├── features/                   # Feature-based organization
+│   │   ├── demo/                   # Demo system
+│   │   │   ├── classic/
+│   │   │   │   └── ClassicIndexPage.tsx
+│   │   │   ├── components/
+│   │   │   │   ├── ConvertToRealModal.tsx
+│   │   │   │   ├── DemoBadge.tsx
+│   │   │   │   ├── DemoDebugger.tsx
+│   │   │   │   ├── DemoOrderDetailsDrawer.tsx
+│   │   │   │   └── DemoProvider.tsx
+│   │   │   ├── hooks/
+│   │   │   │   ├── useBackgroundSync.ts
+│   │   │   │   ├── useCrossDeviceSync.ts
+│   │   │   │   ├── useDemoData.ts
+│   │   │   │   ├── useDemoV2.ts          # Main demo hook with optimistic updates
+│   │   │   │   ├── useRealtimeDemo.ts
+│   │   │   │   └── useSupabaseRealtimeDemo.ts
+│   │   │   ├── pages/
+│   │   │   │   ├── CustomerMenuPage.tsx
+│   │   │   │   ├── LuxuryPaymentsPage.tsx
+│   │   │   │   ├── LuxuryStaffPage.tsx
+│   │   │   │   ├── OriginalDashboard.tsx
+│   │   │   │   ├── OriginalKitchenPage.tsx
+│   │   │   │   ├── OriginalMenuPage.tsx
+│   │   │   │   ├── OriginalOrdersPage.tsx
+│   │   │   │   ├── QRCodesPage.tsx
+│   │   │   │   └── V1DemoDashboard.tsx   # Enhanced with optimistic KPIs
+│   │   │   └── services/
+│   │   └── restaurant/             # Real restaurant system
+│   │       ├── auth/
+│   │       ├── pages/
+│   │       │   ├── DashboardPage.tsx
+│   │       │   └── RealDashboardPage.tsx
+│   │       └── services/
+│   ├── hooks/                      # Custom React hooks
+│   │   ├── use-mobile.tsx
+│   │   ├── use-toast.ts
+│   │   ├── useAuth.ts
+│   │   ├── useDemo.ts
+│   │   ├── useOrderActions.ts
+│   │   ├── useRole.ts
+│   │   └── useTenant.ts
+│   ├── integrations/               # External service integrations
+│   │   └── supabase/
+│   │       ├── client.ts           # Supabase client configuration
+│   │       └── types.ts            # TypeScript types
+│   ├── lib/                        # Utility libraries
+│   │   ├── api/
+│   │   │   ├── auth.ts
+│   │   │   ├── billing.ts
+│   │   │   └── orders.ts
+│   │   ├── error-handler.ts
+│   │   ├── errors.ts
+│   │   ├── hooks/
+│   │   │   └── useSession.ts
+│   │   ├── kpis/
+│   │   │   └── demoKpis.ts         # KPI calculation utilities
+│   │   ├── urls.ts
+│   │   └── utils.ts
+│   ├── pages/                      # Page components
+│   │   ├── auth/
+│   │   │   ├── Callback.tsx
+│   │   │   ├── Login.tsx
+│   │   │   ├── Signup.tsx
+│   │   │   └── VerifyEmail.tsx
+│   │   ├── r/
+│   │   │   ├── [subdomain]/
+│   │   │   └── [subdomain]/
+│   │   ├── sales/
+│   │   │   └── NewOrder.tsx        # Enhanced with optimistic updates
+│   │   ├── settings/
+│   │   │   ├── Billing.tsx
+│   │   │   ├── General.tsx
+│   │   │   ├── Menu.tsx
+│   │   │   ├── Staff.tsx
+│   │   │   └── Tables.tsx
+│   │   ├── Admin.tsx
+│   │   ├── AuthDiagnostic.tsx
+│   │   ├── Dashboard.tsx
+│   │   ├── DemoExpired.tsx
+│   │   ├── Index.tsx
+│   │   ├── Kitchen.tsx
+│   │   ├── Menu.tsx
+│   │   ├── NotFound.tsx
+│   │   ├── Onboarding.tsx
+│   │   ├── Orders.tsx
+│   │   ├── QRCodes.tsx
+│   │   ├── QRGenerator.tsx
+│   │   ├── SimpleHomePage.tsx
+│   │   ├── TableOrder.tsx
+│   │   └── ToGo.tsx
+│   ├── server/                     # Express server (optional)
+│   │   ├── app.ts
+│   │   ├── cors.ts
+│   │   ├── db/
+│   │   │   ├── connection.ts
+│   │   │   └── schema.ts
+│   │   ├── index.ts
+│   │   ├── routes/
+│   │   │   ├── auth.ts
+│   │   │   ├── billing.ts
+│   │   │   ├── demo.ts
+│   │   │   ├── health.ts
+│   │   │   ├── menu.ts
+│   │   │   ├── orders.ts
+│   │   │   ├── payments.ts
+│   │   │   ├── qr.ts
+│   │   │   ├── restaurants.ts
+│   │   │   ├── staff.ts
+│   │   │   └── tables.ts
+│   │   ├── seed/
+│   │   │   └── data.ts
+│   │   └── utils/
+│   │       └── validation.ts
+│   ├── stores/                     # State management
+│   │   └── tenantStore.ts
+│   ├── utils/                      # Utility functions
+│   │   └── authDiagnostic.ts
+│   ├── AppV2.tsx                   # Main application component
+│   ├── AppV2Minimal.tsx            # Minimal app variant
+│   ├── index.css                   # Global styles
+│   ├── main.tsx                    # Application entry point
+│   └── vite-env.d.ts               # Vite type definitions
+├── supabase/                       # Supabase configuration
+│   ├── config.toml                 # Supabase project configuration
+│   ├── functions/                  # Edge Functions
+│   │   ├── _shared/                # Shared utilities (empty currently)
+│   │   ├── auth_verify/
+│   │   ├── billing_create_checkout_session/
+│   │   ├── billing_portal/
+│   │   ├── billing_webhooks/
+│   │   ├── bootstrap-restaurant/
+│   │   ├── cleanup-expired-demos/
+│   │   ├── convert_demo_to_real/
+│   │   ├── create-demo-restaurant/
+│   │   ├── create-order/
+│   │   ├── create-payment/
+│   │   ├── demo-cleanup-cron/
+│   │   ├── demo-convert-to-real/
+│   │   ├── demo-create/
+│   │   ├── demo-end/
+│   │   ├── demo-get-context/
+│   │   ├── demo-pay/
+│   │   ├── demo-place-order/
+│   │   ├── demo-update-order-status/
+│   │   ├── generate-table-qr/
+│   │   ├── get-order-public/
+│   │   ├── impersonate-owner/
+│   │   ├── invite-staff/
+│   │   ├── manage-billing/
+│   │   ├── menu_create_item/
+│   │   ├── orders_create/
+│   │   ├── orders_update_status/
+│   │   ├── provider-webhook/
+│   │   ├── resolve-table-public/
+│   │   ├── staff_invite/
+│   │   ├── toggle-restaurant-status/
+│   │   └── transition-order/
+│   └── migrations/                 # Database migrations
+│       ├── 20250110000001_create_demo_tables.sql
+│       ├── 20250110000002_add_conversion_tracking.sql
+│       ├── 20250110000003_create_demo_sessions_table.sql
+│       └── [20+ other migration files]
+├── docs/                           # Documentation
+│   ├── ARCHITECTURE_OVERVIEW.md
+│   ├── DEMO_KEEPALIVE_TROUBLESHOOTING.md
+│   ├── DEMO_SYSTEM.md
+│   ├── erd.png
+│   ├── KPI_NORMALIZATION.md
+│   ├── PRINTPACK.md
+│   ├── README-dev.md
+│   ├── ROUTING_PRECEDENCE.md
+│   └── TEST_PLAN_DEMO.md
+├── test/                           # Test files
+│   ├── auth.integration.test.ts
+│   ├── cors.preflight.test.ts
+│   └── health.test.ts
+├── tools/                          # Development tools
+│   └── preflight-smoke.sh
+├── drizzle/                        # Database schema
+│   └── 0001_init.sql
+├── public/                         # Static assets
+│   ├── favicon.ico
+│   ├── manifest.json
+│   ├── placeholder.svg
+│   └── robots.txt
+├── dist/                           # Build output
+├── node_modules/                   # Dependencies
+├── .gitignore
+├── components.json                 # Shadcn/ui configuration
+├── eslint.config.js                # ESLint configuration
+├── index.html                      # HTML template
+├── jest.config.ts                  # Jest configuration
+├── package.json                    # Dependencies and scripts
+├── package-lock.json               # Lock file
+├── postcss.config.js               # PostCSS configuration
+├── README.md                       # Project README
+├── tailwind.config.ts              # Tailwind CSS configuration
+├── tree.txt                        # Directory tree
+├── tsconfig.app.json               # TypeScript app config
+├── tsconfig.json                   # TypeScript config
+├── tsconfig.node.json              # TypeScript node config
+├── tsconfig.test.json              # TypeScript test config
+└── vite.config.ts                  # Vite configuration
+
+================================================================================
+                            4. APPLICATION ARCHITECTURE
+================================================================================
+
+The Eataz application follows a modern, scalable architecture with clear separation
+of concerns:
+
+CORE ARCHITECTURE:
+- Feature-based organization (demo vs real restaurant)
+- Smart routing system for seamless demo/real switching
+- Optimistic UI updates for instant responsiveness
+- DB-first data loading with graceful fallback
+- Real-time subscriptions for live updates
+
+APPLICATION FLOW:
+1. Entry Point: main.tsx → AppV2.tsx
+2. Routing: Smart routes determine demo vs real based on query params
+3. Authentication: Auth0 for real, localStorage for demo
+4. Data Flow: useDemoV2 hook provides optimistic updates
+5. UI Updates: Immediate local updates, then server reconciliation
+
+KEY ARCHITECTURAL PATTERNS:
+
+1. SMART ROUTING:
+   - SmartDashboardRoute, SmartKitchenRoute, etc.
+   - Automatically detects demo vs real mode
+   - Provides appropriate components and providers
+
+2. OPTIMISTIC UPDATES:
+   - Immediate UI updates before server response
+   - Automatic reconciliation on success
+   - Graceful fallback on failure
+
+3. PROVIDER PATTERN:
+   - DemoProvider wraps demo functionality
+   - TenantProvider manages restaurant context
+   - BackgroundSyncProvider handles real-time updates
+
+4. HOOK-BASED STATE:
+   - useDemoV2: Main demo state and actions
+   - useAuth: Authentication state
+   - useTenant: Restaurant context
+
+================================================================================
+                            5. FEATURE BREAKDOWN
+================================================================================
+
+DEMO SYSTEM (Enhanced):
+- Instant demo creation with optimistic updates
+- Real-time order management
+- Kitchen queue with live status updates
+- Revenue tracking with instant KPI updates
+- QR code generation for table ordering
+- Demo-to-real conversion system
+- Graceful fallback to sample data
+- Dev-only debugging tools
+
+REAL RESTAURANT SYSTEM:
+- Full authentication with Auth0
+- Stripe payment processing
+- Staff management and role-based access
+- Multi-location support
+- Billing and subscription management
+- Real-time order synchronization
+- Advanced reporting and analytics
+
+ORDER MANAGEMENT:
+- Counter orders (staff-created)
+- QR code orders (customer-created)
+- Real-time status updates
+- Kitchen queue management
+- Payment processing
+- Order history and analytics
+
+MENU MANAGEMENT:
+- Dynamic menu creation and editing
+- Category organization
+- Price management
+- Availability toggles
+- Image uploads
+- Modifier support
+
+PAYMENT PROCESSING:
+- Stripe integration
+- Multiple payment methods
+- Subscription billing
+- Webhook handling
+- Refund management
+
+QR CODE SYSTEM:
+- Dynamic QR code generation
+- Table-specific ordering
+- Customer menu interface
+- Order tracking
+- Payment integration
+
+================================================================================
+                            6. DATABASE SCHEMA
+================================================================================
+
+The database uses PostgreSQL with Supabase and includes the following main tables:
+
+CORE TABLES:
+- restaurants: Restaurant information and settings
+- users: User accounts and authentication
+- staff: Staff members and roles
+- locations: Restaurant locations/branches
+- tables: Table configuration and QR codes
+
+DEMO TABLES:
+- demo_restaurants: Demo restaurant instances
+- demo_sessions: Active demo sessions
+- demo_orders: Demo order data
+- demo_order_items: Individual order items
+- demo_tables: Demo table configuration
+- demo_locations: Demo location data
+
+ORDER TABLES:
+- orders: Main order records
+- order_items: Individual items in orders
+- order_status_history: Status change tracking
+- payments: Payment records
+
+MENU TABLES:
+- menu_items: Menu item definitions
+- categories: Menu categories
+- modifiers: Item modifiers and add-ons
+- menu_item_availability: Availability settings
+
+BILLING TABLES:
+- subscriptions: Stripe subscription data
+- billing_events: Billing event history
+- usage_tracking: Feature usage metrics
+
+SECURITY:
+- Row Level Security (RLS) policies
+- JWT token validation
+- Tenant isolation
+- Demo session expiration
+
+================================================================================
+                        7. AUTHENTICATION & AUTHORIZATION
+================================================================================
+
+AUTHENTICATION FLOW:
+
+1. DEMO MODE:
+   - No authentication required
+   - Uses localStorage for session data
+   - Automatic expiration after 24 hours
+   - Can be converted to real account
+
+2. REAL RESTAURANT MODE:
+   - Auth0 integration for user management
+   - OAuth providers (Google, Azure)
+   - JWT token validation
+   - Role-based access control
+
+AUTHENTICATION COMPONENTS:
+- useAuth: Main authentication hook
+- ProtectedRouteV2: Route protection with auth checks
+- AuthProvider: Auth0 context provider
+- Session management with automatic refresh
+
+AUTHORIZATION LEVELS:
+- Owner: Full access to all features
+- Manager: Restaurant management access
+- Staff: Order and kitchen access
+- Demo: Limited demo functionality
+
+SECURITY FEATURES:
+- JWT token validation
+- Row Level Security (RLS)
+- Tenant isolation
+- CSRF protection
+- Rate limiting
+
+================================================================================
+                            8. DEMO SYSTEM (ENHANCED)
+================================================================================
+
+The demo system has been significantly enhanced with optimistic updates and
+real-time capabilities:
+
+CORE COMPONENTS:
+
+1. useDemoV2 Hook:
+   - Main demo state management
+   - Optimistic order creation
+   - Real-time data synchronization
+   - KPI calculation and updates
+   - Graceful fallback to sample data
+
+2. DemoProvider:
+   - Context provider for demo functionality
+   - Dev debugging tools (window.__demoDebug)
+   - Dev actions (window.__demoActions)
+
+3. Smart Routing:
+   - Automatic demo/real detection
+   - Query parameter support (?mode=demo)
+   - Dev override support (forceDemo=1)
+
+KEY FEATURES:
+
+OPTIMISTIC UPDATES:
+- Instant UI updates before server response
+- Automatic reconciliation on success
+- Graceful fallback on failure
+- No loading states for user actions
+
+REAL-TIME SYNCHRONIZATION:
+- Supabase real-time subscriptions
+- Live order status updates
+- Instant KPI updates
+- Cross-device synchronization
+
+DB-FIRST WITH FALLBACK:
+- Primary: Database queries with demo-aware client
+- Fallback: Sample data from localStorage
+- Automatic retry and recovery
+- Seamless user experience
+
+DEMO SESSION MANAGEMENT:
+- 24-hour expiration
+- Automatic cleanup
+- Session persistence
+- Cross-tab synchronization
+
+KPI SYSTEM:
+- Today's Orders: Real-time count
+- Revenue: Live calculation from orders
+- Kitchen Queue: Active order count
+- All-time Orders: Total order count
+
+DEVELOPMENT TOOLS:
+- window.__demoDebug: Live state inspection
+- window.__demoActions: Direct function calls
+- Console breadcrumbs for debugging
+- Dev-only overrides and logging
+
+================================================================================
+                            9. REAL RESTAURANT SYSTEM
+================================================================================
+
+The real restaurant system provides full-featured POS capabilities:
+
+AUTHENTICATION:
+- Auth0 integration
+- OAuth providers (Google, Azure)
+- Role-based access control
+- Multi-tenant architecture
+
+FEATURES:
+- Full order management
+- Payment processing (Stripe)
+- Staff management
+- Menu management
+- Multi-location support
+- Billing and subscriptions
+- Advanced reporting
+
+BILLING SYSTEM:
+- Stripe subscription management
+- Usage-based pricing
+- Webhook handling
+- Invoice generation
+- Payment method management
+
+STAFF MANAGEMENT:
+- Role-based permissions
+- Invitation system
+- Activity tracking
+- Access control
+
+REPORTING:
+- Sales analytics
+- Order history
+- Revenue tracking
+- Performance metrics
+
+================================================================================
+                        10. UI COMPONENTS & DESIGN SYSTEM
+================================================================================
+
+The UI is built with a comprehensive design system:
+
+BASE COMPONENTS (Radix UI):
+- Accessible primitives
+- Keyboard navigation
+- Screen reader support
+- Consistent styling
+
+CUSTOM COMPONENTS:
+- DemoBadge: Demo mode indicator
+- DemoDebugger: Development debugging
+- Smart Routes: Automatic demo/real switching
+- Protected Routes: Authentication guards
+
+STYLING:
+- Tailwind CSS for utility-first styling
+- Consistent color palette
+- Responsive design
+- Dark/light mode support
+
+DESIGN PRINCIPLES:
+- Accessibility first
+- Mobile-responsive
+- Consistent spacing and typography
+- Clear visual hierarchy
+
+================================================================================
+                            11. ROUTING & NAVIGATION
+================================================================================
+
+The routing system uses React Router with smart route components:
+
+ROUTE STRUCTURE:
+- /: Home page (demo creation)
+- /r/:subdomain/dashboard: Smart dashboard route
+- /r/:subdomain/kitchen: Smart kitchen route
+- /r/:subdomain/orders: Smart orders route
+- /r/:subdomain/menu: Smart menu route
+- /r/:subdomain/qr-codes: QR codes page
+- /r/:subdomain/staff: Staff management
+- /r/:subdomain/payments: Payment management
+- /r/:subdomain/table/:tableId: Customer menu
+- /auth/login: Authentication
+- /auth/signup: User registration
+- /sales/new: New counter order
+
+SMART ROUTING LOGIC:
+1. Check authentication status
+2. Parse query parameters (?mode=demo, forceDemo=1)
+3. Validate demo session (if applicable)
+4. Route to appropriate component
+5. Wrap with necessary providers
+
+QUERY PARAMETERS:
+- mode=demo: Force demo mode
+- forceDemo=1: Dev override for demo mode
+- Other parameters for specific functionality
+
+================================================================================
+                        12. SUPABASE EDGE FUNCTIONS
+================================================================================
+
+The backend uses Supabase Edge Functions for serverless API endpoints:
+
+DEMO FUNCTIONS:
+- demo-create: Create new demo restaurant
+- demo-get-context: Get demo session context
+- demo-convert-to-real: Convert demo to real account
+- demo-end: End demo session
+- demo-place-order: Place demo order
+- demo-update-order-status: Update order status
+- demo-pay: Process demo payment
+
+RESTAURANT FUNCTIONS:
+- create-order: Create real restaurant order
+- transition-order: Update order status
+- create-payment: Process payment
+- manage-billing: Handle billing operations
+- invite-staff: Send staff invitations
+
+UTILITY FUNCTIONS:
+- auth_verify: Verify authentication tokens
+- generate-table-qr: Generate QR codes
+- get-order-public: Public order access
+- resolve-table-public: Table resolution
+
+SECURITY:
+- JWT verification where required
+- CORS headers for cross-origin requests
+- Rate limiting and validation
+- Error handling and logging
+
+================================================================================
+                            13. API INTEGRATIONS
+================================================================================
+
+EXTERNAL SERVICES:
+
+1. SUPABASE:
+   - Database and real-time subscriptions
+   - Authentication and user management
+   - File storage and CDN
+   - Edge Functions for serverless APIs
+
+2. AUTH0:
+   - User authentication for real restaurants
+   - OAuth provider integration
+   - JWT token management
+   - Role-based access control
+
+3. STRIPE:
+   - Payment processing
+   - Subscription management
+   - Webhook handling
+   - Invoice generation
+
+4. QR CODE GENERATION:
+   - Dynamic QR code creation
+   - Table-specific URLs
+   - Customer menu access
+
+API PATTERNS:
+- RESTful endpoints
+- GraphQL for complex queries
+- Real-time subscriptions
+- Webhook handling
+- Error handling and retry logic
+
+================================================================================
+                            14. DEVELOPMENT WORKFLOW
+================================================================================
+
+DEVELOPMENT SETUP:
+1. Clone repository
+2. Install dependencies: npm install
+3. Set up environment variables
+4. Start development server: npm run dev
+5. Access application at http://localhost:5173
+
+AVAILABLE SCRIPTS:
+- npm run dev: Start development server
+- npm run build: Build for production
+- npm run lint: Run ESLint
+- npm run test: Run tests
+- npm run typecheck: TypeScript type checking
+- npm run docs:serve: Serve documentation
+- npm run server: Start Express server
+
+DEVELOPMENT TOOLS:
+- Hot module replacement
+- TypeScript type checking
+- ESLint for code quality
+- Prettier for code formatting
+- Dev debugging tools
+
+TESTING:
+- Jest for unit tests
+- Integration tests for API endpoints
+- E2E testing capabilities
+- Mock data for development
+
+================================================================================
+                        15. DEPLOYMENT & CONFIGURATION
+================================================================================
+
+DEPLOYMENT OPTIONS:
+- Vercel (recommended for frontend)
+- Netlify
+- AWS Amplify
+- Self-hosted
+
+ENVIRONMENT VARIABLES:
+- VITE_SUPABASE_URL: Supabase project URL
+- VITE_SUPABASE_ANON_KEY: Supabase anonymous key
+- VITE_AUTH0_DOMAIN: Auth0 domain
+- VITE_AUTH0_CLIENT_ID: Auth0 client ID
+- VITE_STRIPE_PUBLISHABLE_KEY: Stripe public key
+
+BUILD PROCESS:
+1. TypeScript compilation
+2. Vite bundling and optimization
+3. Asset optimization
+4. Environment variable injection
+5. Static file generation
+
+CONFIGURATION FILES:
+- vite.config.ts: Vite configuration
+- tailwind.config.ts: Tailwind CSS config
+- tsconfig.json: TypeScript configuration
+- eslint.config.js: ESLint rules
+
+================================================================================
+                            16. TESTING & DEBUGGING
+================================================================================
+
+TESTING STRATEGY:
+- Unit tests for utility functions
+- Integration tests for API endpoints
+- Component testing for UI elements
+- E2E testing for user flows
+
+DEBUGGING TOOLS:
+- React DevTools
+- Supabase dashboard
+- Browser developer tools
+- Demo debugging tools (window.__demoDebug)
+- Console logging and breadcrumbs
+
+ERROR HANDLING:
+- Error boundaries for React components
+- Try-catch blocks for async operations
+- User-friendly error messages
+- Fallback UI components
+- Error reporting and logging
+
+MONITORING:
+- Application performance monitoring
+- Error tracking and reporting
+- User analytics
+- Performance metrics
+
+================================================================================
+                            17. TROUBLESHOOTING GUIDE
+================================================================================
+
+COMMON ISSUES:
+
+1. DEMO NOT LOADING:
+   - Check localStorage for demo session data
+   - Verify ?mode=demo query parameter
+   - Check console for error messages
+   - Try forceDemo=1 for dev override
+
+2. AUTHENTICATION ISSUES:
+   - Verify Auth0 configuration
+   - Check JWT token validity
+   - Clear browser cache and cookies
+   - Check network connectivity
+
+3. REAL-TIME UPDATES NOT WORKING:
+   - Verify Supabase connection
+   - Check RLS policies
+   - Verify demo session validity
+   - Check console for subscription errors
+
+4. PAYMENT PROCESSING ISSUES:
+   - Verify Stripe configuration
+   - Check webhook endpoints
+   - Verify API keys
+   - Check payment method setup
+
+5. BUILD ISSUES:
+   - Clear node_modules and reinstall
+   - Check TypeScript errors
+   - Verify environment variables
+   - Check for dependency conflicts
+
+DEBUGGING STEPS:
+1. Check browser console for errors
+2. Verify network requests in DevTools
+3. Check localStorage for session data
+4. Use demo debugging tools
+5. Check Supabase dashboard for data
+
+================================================================================
+                        18. RECENT UPDATES & OPTIMIZATIONS
+================================================================================
+
+MAJOR ENHANCEMENTS (January 2025):
+
+1. OPTIMISTIC UI UPDATES:
+   - Instant order creation and updates
+   - No loading states for user actions
+   - Automatic server reconciliation
+   - Graceful fallback on errors
+
+2. ENHANCED DEMO SYSTEM:
+   - DB-first data loading with fallback
+   - Real-time subscriptions
+   - Improved KPI calculations
+   - Better error handling
+
+3. SMART ROUTING IMPROVEMENTS:
+   - Better demo/real detection
+   - Dev override support
+   - Improved error boundaries
+   - Enhanced fallback components
+
+4. DEVELOPER EXPERIENCE:
+   - Comprehensive debugging tools
+   - Better console logging
+   - Dev-only overrides
+   - Improved error messages
+
+5. PERFORMANCE OPTIMIZATIONS:
+   - Lazy loading of components
+   - Optimized bundle size
+   - Better caching strategies
+   - Reduced API calls
+
+6. DOCUMENTATION:
+   - Comprehensive codebase documentation
+   - Architecture overview
+   - Troubleshooting guides
+   - Development workflows
+
+TECHNICAL IMPROVEMENTS:
+- TypeScript strict mode
+- Better error handling
+- Improved state management
+- Enhanced real-time capabilities
+- Better testing coverage
+
+================================================================================
+                                CONCLUSION
+================================================================================
+
+Eataz is a modern, scalable restaurant POS system with a focus on user experience
+and developer productivity. The recent optimizations have significantly improved
+the demo system with optimistic updates, real-time capabilities, and better error
+handling.
+
+The codebase follows modern React patterns with TypeScript, providing type safety
+and maintainability. The feature-based architecture allows for clear separation
+between demo and real restaurant functionality while maintaining code reusability.
+
+Key strengths:
+- Optimistic UI updates for instant responsiveness
+- Comprehensive demo system with real-time capabilities
+- Smart routing for seamless demo/real switching
+- Robust error handling and fallback mechanisms
+- Extensive debugging and development tools
+- Modern tech stack with best practices
+
+The system is production-ready and provides a solid foundation for restaurant
+management with room for future enhancements and scaling.
+
+================================================================================
